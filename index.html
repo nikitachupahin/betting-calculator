@@ -7,7 +7,52 @@
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
-  <h1>Калькулятор Ставок</h1>
+  <div class="container">
+    <div class="calculator">
+      <h1>Калькулятор Ставок</h1>
+      
+      <form action="#" class="form" id="form">
+          <div class="form__group">
+              <label for="amount">Сума ставки</label>
+              <input type="number" id="amount" step="1" min="0" placeholder="Введіть суму">
+              <div class="error-message" id="amountError">Введіть коректну суму</div>
+          </div>
+
+          <div class="form__group">
+              <label for="coefficient">Коефіцієнт</label>
+              <input type="number" id="coefficient" step="0.01" min="1" placeholder="Введіть коефіцієнт">
+              <div class="error-message" id="coefficientError">Введіть коефіцієнт більше 1</div>
+          </div>
+
+          <div class="form__group">
+              <label for="gameType">Тип гри</label>
+              <select id="gameType">
+                  <option value="">Оберіть тип гри</option>
+                  <option value="слоти">Слоти</option>
+                  <option value="покер">Покер</option>
+                  <option value="футбол">Футбол</option>
+                  <option value="баскетбол">Баскетбол</option>
+                  <option value="кіберспорт">Кіберспорт</option>
+              </select>
+              <div class="error-message" id="gameTypeError">Оберіть тип гри</div>
+          </div>
+
+          <div class="form__gain">
+              <div class="gain-label">Потенційний виграш</div>
+              <div class="gain-value" id="gainValue">0.00 $</div>
+          </div>
+
+          <button type="submit" id="saveBtn" disabled>Зберегти ставку</button>
+      </form>
+  </div>
+
+  <div class="history">
+      <h2>Історія ставок</h2>
+      <ul class="history__list" id="historyList">
+          <li class="history__list-empty">Історія порожня</li>
+      </ul>
+  </div>
+  </div>
   <script src="./js/app.js"></script>
 </body>
 </html>
